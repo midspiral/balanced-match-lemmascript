@@ -1262,9 +1262,10 @@ method range(a: string, b: string, str: string) returns (res: Option<seq<int>>)
         assert bi_old >= 0;
         assert str[bi_old..bi_old + |b|] == b;
         assert bi_old + |b| <= |str|;
-        beg := (if (|begs| > 0) then Some(begs[(|begs| - 1)]) else None);
+        var i_pop0 := (if (|begs| > 0) then Some(begs[(|begs| - 1)]) else None);
         ghost var hadElem := |begs| > 0;
         begs := (if (|begs| > 0) then begs[0..(|begs| - 1)] else begs);
+        beg := i_pop0;
         if hadElem { poppedCount := poppedCount + 1; }
         match beg {
           case Some(i_beg_val) =>

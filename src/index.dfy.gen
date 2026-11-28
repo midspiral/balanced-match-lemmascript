@@ -80,8 +80,9 @@ method range(a: string, b: string, str: string) returns (res: Option<seq<int>>)
 
         }
       } else {
-        beg := (if (|begs| > 0) then Some(begs[(|begs| - 1)]) else None);
+        var i_pop0 := (if (|begs| > 0) then Some(begs[(|begs| - 1)]) else None);
         begs := (if (|begs| > 0) then begs[0..(|begs| - 1)] else begs);
+        beg := i_pop0;
         match beg {
           case Some(i_beg_val) =>
             if (i_beg_val < left) {
