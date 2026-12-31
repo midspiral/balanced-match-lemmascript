@@ -1292,13 +1292,13 @@ method range(a: string, b: string, str: string) returns (res: Option<seq<int>>)
     ghost var preFallbackResult := result;
     assert range_spec_loop(a, b, str, i, ai, bi, begs, left, right, preFallbackResult)
            == specFinal;
-    match right {
-      case Some(i_right_val) =>
-        if (|begs| != 0) {
+    if (|begs| != 0) {
+      match right {
+        case Some(i_right_val) =>
           result := Some([left, i_right_val]);
-        }
-      case None =>
+        case None =>
 
+      }
     }
     // Post-fallback: by case analysis, result == spec_loop(pre-state).
     //   result.Some pre ⇒ |begs|=0 (only branch-2 sets result; pops to 0) ⇒
