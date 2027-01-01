@@ -96,13 +96,13 @@ method range(a: string, b: string, str: string) returns (res: Option<seq<int>>)
       }
       i := (if ((ai < bi) && (ai >= 0)) then ai else bi);
     }
-    match right {
-      case Some(i_right_val) =>
-        if (|begs| != 0) {
+    if (|begs| != 0) {
+      match right {
+        case Some(i_right_val) =>
           result := Some([left, i_right_val]);
-        }
-      case None =>
+        case None =>
 
+      }
     }
   }
   return result;
